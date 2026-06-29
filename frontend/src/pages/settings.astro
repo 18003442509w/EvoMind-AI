@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="设置">
+  <div class="space-y-6 max-w-2xl">
+    <div>
+      <h1 class="text-2xl font-semibold">设置</h1>
+      <p class="text-text-muted mt-1 text-sm">管理 Harness 约束、MCP 服务、订阅源</p>
+    </div>
+
+    <div class="bg-bg-card border border-border rounded-lg p-4 space-y-4">
+      <h2 class="text-sm font-semibold">DeepSeek API</h2>
+      <div class="space-y-2">
+        <input
+          type="password"
+          placeholder="API Key"
+          class="w-full px-3 py-2 bg-bg-primary border border-border rounded-md text-sm text-text-primary font-mono"
+        />
+        <input
+          type="url"
+          placeholder="Base URL (默认: https://api.deepseek.com)"
+          class="w-full px-3 py-2 bg-bg-primary border border-border rounded-md text-sm text-text-primary font-mono"
+        />
+      </div>
+    </div>
+
+    <div class="bg-bg-card border border-border rounded-lg p-4 space-y-3">
+      <h2 class="text-sm font-semibold">Harness 约束</h2>
+      <div class="space-y-2 text-sm">
+        <label class="flex items-center gap-2 text-text-secondary">
+          <input type="checkbox" checked /> 每日最大摄入 5 篇
+        </label>
+        <label class="flex items-center gap-2 text-text-secondary">
+          <input type="checkbox" checked /> 至少 2 篇消化后才允许继续摄入
+        </label>
+        <label class="flex items-center gap-2 text-text-secondary">
+          <input type="checkbox" checked /> 3 天未复习 → 提醒
+        </label>
+        <label class="flex items-center gap-2 text-text-secondary">
+          <input type="checkbox" checked /> 禁止 AI 编造事实
+        </label>
+      </div>
+    </div>
+
+    <div class="bg-bg-card border border-border rounded-lg p-4 space-y-3">
+      <h2 class="text-sm font-semibold">MCP 服务</h2>
+      <div class="space-y-2 text-sm">
+        {["Brave Search", "arXiv", "GitHub", "Calendar", "Email", "Notion", "RSS"].map((name) => (
+          <label class="flex items-center justify-between text-text-secondary">
+            <span>{name}</span>
+            <input type="checkbox" class="toggle" />
+          </label>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>

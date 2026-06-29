@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import IntakePanel from "../components/intake/IntakePanel.tsx";
+---
+
+<BaseLayout title="知识摄入">
+  <div class="space-y-6">
+    <div>
+      <h1 class="text-2xl font-semibold">知识摄入</h1>
+      <p class="text-text-muted mt-1 text-sm">粘贴 URL / arXiv 链接，或拖拽 PDF，AI 自动摘要、拆解、写入知识库</p>
+    </div>
+    <IntakePanel client:load />
+  </div>
+</BaseLayout>

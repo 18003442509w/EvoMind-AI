@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="学习周报">
+  <div class="space-y-6">
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-semibold">学习周报</h1>
+        <p class="text-text-muted mt-1 text-sm">AI 自动生成，Karpathy 风格博客草稿，稍作修改即可发布</p>
+      </div>
+      <div class="flex gap-2">
+        <button class="px-3 py-1.5 bg-accent-blue text-white rounded-md text-sm font-medium hover:opacity-90">
+          生成本周摘要
+        </button>
+        <select class="px-3 py-1.5 bg-bg-primary border border-border rounded-md text-sm text-text-primary">
+          <option>2026-W23</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="bg-bg-card border border-border rounded-lg p-6">
+      <div class="prose prose-invert max-w-none text-sm">
+        <p class="text-text-muted">点击"生成本周摘要"来让 AI 扫描本周新笔记并生成博客草稿。</p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

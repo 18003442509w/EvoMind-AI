@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="系统状态">
+  <div class="space-y-6">
+    <div>
+      <h1 class="text-2xl font-semibold">系统状态 & 评测</h1>
+      <p class="text-text-muted mt-1 text-sm">健康检查、缓存命中率、检索质量、性能基准</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      {[
+        { label: "PostgreSQL", status: "ok" },
+        { label: "Neo4j", status: "ok" },
+        { label: "Redis", status: "ok" },
+        { label: "DeepSeek API", status: "ok" },
+        { label: "Reranker", status: "ok" },
+        { label: "Vault", status: "ok" },
+      ].map(({ label, status }) => (
+        <div class="bg-bg-card border border-border rounded-lg p-3 flex items-center justify-between">
+          <span class="text-sm">{label}</span>
+          <span class={`w-2 h-2 rounded-full ${status === 'ok' ? 'bg-accent-success' : 'bg-accent-danger'}`} />
+        </div>
+      ))}
+    </div>
+
+    <div class="grid grid-cols-2 gap-6">
+      <div class="bg-bg-card border border-border rounded-lg p-4">
+        <h2 class="text-sm font-semibold mb-3">缓存命中率</h2>
+        <div class="text-text-muted text-sm">载入中...</div>
+      </div>
+      <div class="bg-bg-card border border-border rounded-lg p-4">
+        <h2 class="text-sm font-semibold mb-3">检索质量</h2>
+        <div class="text-text-muted text-sm">Recall@10 / Precision@10 / MRR / NDCG</div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

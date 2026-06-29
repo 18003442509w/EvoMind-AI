@@ -1,0 +1,51 @@
+# MCP Server Registry
+
+servers:
+  brave-search:
+    enabled: false
+    command: docker
+    args: ["run", "-i", "--rm", "-e", "BRAVE_API_KEY", "mcp/brave-search"]
+    auto_approve: ["search"]
+    require_approval: []
+
+  arxiv:
+    enabled: false
+    command: docker
+    args: ["run", "-i", "--rm", "arxiv-mcp-server"]
+    auto_approve: ["search", "get_paper_abstract"]
+    require_approval: ["download_pdf"]
+
+  github:
+    enabled: false
+    command: docker
+    args: ["run", "-i", "--rm", "-e", "GITHUB_TOKEN", "mcp/github"]
+    auto_approve: ["search_repos", "get_readme"]
+    require_approval: ["clone_repo"]
+
+  calendar:
+    enabled: false
+    command: docker
+    args: ["run", "-i", "--rm", "mcp/calendar"]
+    auto_approve: ["list_events"]
+    require_approval: ["create_event"]
+
+  email:
+    enabled: false
+    command: docker
+    args: ["run", "-i", "--rm", "mcp/email"]
+    auto_approve: []
+    require_approval: ["send_email", "read_inbox"]
+
+  notion:
+    enabled: false
+    command: docker
+    args: ["run", "-i", "--rm", "-e", "NOTION_TOKEN", "mcp/notion"]
+    auto_approve: ["search_pages"]
+    require_approval: ["create_page", "update_page"]
+
+  rss:
+    enabled: false
+    command: docker
+    args: ["run", "-i", "--rm", "mcp/rss-reader"]
+    auto_approve: ["list_feeds", "fetch_items"]
+    require_approval: []

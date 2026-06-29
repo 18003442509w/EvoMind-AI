@@ -1,0 +1,16 @@
+# RSS & arXiv 订阅源
+
+rss_feeds:
+  - url: ""
+    name: ""
+    tags: []
+    priority: 1  # 1=high, 2=medium, 3=low
+
+arxiv_categories:
+  - category: ""
+    keywords: []
+    max_results: 10
+
+fetch_schedule:
+  interval_hours: 6
+  auto_queue: true  # auto-add to read-later queue

@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import DashboardWidget from "../components/ui/Dashboard.tsx";
+---
+
+<BaseLayout title="仪表盘">
+  <div class="space-y-6">
+    <div>
+      <h1 class="text-2xl font-semibold">仪表盘</h1>
+      <p class="text-text-muted mt-1 text-sm">知识库全景 · 每 5 秒自动刷新</p>
+    </div>
+    <DashboardWidget client:load />
+  </div>
+</BaseLayout>

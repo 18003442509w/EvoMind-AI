@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import DigestPanel from "../components/digest/DigestPanel.tsx";
+---
+
+<BaseLayout title="消化思考">
+  <div class="space-y-6">
+    <div>
+      <h1 class="text-2xl font-semibold">苏格拉底式消化</h1>
+      <p class="text-text-muted mt-1 text-sm">AI 用提问引导你深入理解，而非直接给答案。Karpathy 式从底层推导。</p>
+    </div>
+    <DigestPanel client:load />
+  </div>
+</BaseLayout>

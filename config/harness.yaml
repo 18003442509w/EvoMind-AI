@@ -1,0 +1,47 @@
+# Synapse Harness Engineering 约束配置
+
+code_quality:
+  tdd_required: true
+  max_function_lines: 50
+  max_class_lines: 300
+  type_coverage_min: 0.9
+  no_todo_fixme: true
+  commit_convention: "conventional"
+  pre_commit:
+    - lint
+    - type_check
+    - test
+
+note_quality:
+  frontmatter_required: true
+  summary_max_chars: 300
+  citation_required: true
+  no_fabrication: true
+  cross_analysis_confidence_required: true
+  speculation_marker: "⚠️ 此结论为推测，原文未明确说明"
+
+workflow_guard:
+  max_daily_intake: 5
+  min_digest_before_intake: 2
+  min_weekly_deep_digest: 1
+  review_reminder_days: 3
+  stale_mark_days: 30
+
+security:
+  api_key_env_only: true
+  url_whitelist_enabled: true
+  mcp_timeout_seconds: 30
+  write_operations_audited: true
+  auto_approve_level: "read_only"  # read_only | all_safe | none
+
+tool_permissions:
+  read_note: auto_approve
+  write_note: require_approval
+  search_notes: auto_approve
+  link_notes: auto_approve
+  fetch_url: auto_approve
+  search_arxiv: auto_approve
+  download_pdf: require_approval
+  get_github_repo: auto_approve
+  query_graph: auto_approve
+  delete_note: require_approval

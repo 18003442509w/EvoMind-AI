@@ -1,0 +1,10 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ChatInterface from "../components/chat/ChatInterface.tsx";
+---
+
+<BaseLayout title="AI 对话">
+  <div class="h-full flex flex-col -m-6">
+    <ChatInterface client:load />
+  </div>
+</BaseLayout>
